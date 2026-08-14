@@ -12,18 +12,18 @@
     
     <style>
         :root { 
-            --primary: #00ff66; /* أخضر نيون فاقع جداً */
+            --primary: #00ff66;
             --accent: #00d9f5;
-            --bg: #050508; 
-            --card-bg: rgba(10, 16, 26, 0.75);
-            --card-hover: rgba(16, 28, 45, 0.9);
-            --border: rgba(0, 255, 102, 0.2);
-            --border-glow: rgba(0, 255, 102, 0.7);
+            --neon-pink: #ff0055;
+            --bg: #030305; 
+            --card-bg: rgba(8, 12, 20, 0.85);
+            --border: rgba(0, 255, 102, 0.25);
+            --border-glow: rgba(0, 255, 102, 0.8);
             --text: #f1f5f9; 
             --text-dim: #94a3b8;
             
-            --glow-primary: 0 0 30px rgba(0, 255, 102, 0.6);
-            --glow-accent: 0 0 25px rgba(0, 217, 245, 0.35);
+            --glow-primary: 0 0 35px rgba(0, 255, 102, 0.7);
+            --glow-accent: 0 0 30px rgba(0, 217, 245, 0.5);
 
             --font-main: 'Plus Jakarta Sans', 'Cairo', sans-serif;
             --font-cyber: 'Orbitron', 'Cairo', sans-serif;
@@ -36,103 +36,101 @@
         body { 
             background-color: var(--bg); 
             background-image: 
-                radial-gradient(circle at 50% 30%, rgba(0, 255, 102, 0.12) 0%, transparent 60%),
-                linear-gradient(rgba(0, 255, 102, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 102, 0.04) 1px, transparent 1px);
-            background-size: 100% 100%, 35px 35px, 35px 35px;
+                radial-gradient(circle at 50% 30%, rgba(0, 255, 102, 0.15) 0%, transparent 70%),
+                linear-gradient(rgba(0, 255, 102, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 102, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 30px 30px, 30px 30px;
             background-attachment: fixed;
             color: var(--text); 
             font-family: var(--font-main); 
             overflow-x: hidden;
             position: relative;
             min-height: 100vh;
-            cursor: default;
         }
 
-        /* Custom Glowing Cursor */
-        #cursor-dot {
-            width: 8px; height: 8px; background: var(--primary);
-            position: fixed; top: 0; left: 0; border-radius: 50%;
-            pointer-events: none; z-index: 99999; transform: translate(-50%, -50%);
-            box-shadow: var(--glow-primary); transition: transform 0.1s ease;
+        body::before {
+            content: "";
+            position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--accent), var(--neon-pink), transparent);
+            z-index: 99990; opacity: 0.7;
+            animation: scanline 4s linear infinite;
+            pointer-events: none;
         }
-        #cursor-outline {
-            width: 36px; height: 36px; border: 1.5px solid var(--primary);
-            position: fixed; top: 0; left: 0; border-radius: 50%;
-            pointer-events: none; z-index: 99998; transform: translate(-50%, -50%);
-            transition: width 0.2s, height 0.2s, top 0.15s ease-out, left 0.15s ease-out;
-            opacity: 0.8;
-            box-shadow: inset 0 0 10px rgba(0, 255, 102, 0.3);
-        }
+        @keyframes scanline { 0% { top: -10px; } 100% { top: 100vh; } }
 
         #canvas-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2; pointer-events: none; }
-        .ambient-glow {
-            position: fixed; inset: 0;
-            background: radial-gradient(circle at 15% 15%, rgba(0, 255, 102, 0.09) 0%, transparent 50%),
-                        radial-gradient(circle at 85% 85%, rgba(0, 217, 245, 0.08) 0%, transparent 50%);
-            z-index: -1; pointer-events: none;
-        }
 
         nav {
             display: flex; justify-content: space-between; align-items: center;
             padding: 18px 8%; position: fixed; top: 0; width: 100%; z-index: 100;
             backdrop-filter: blur(25px); border-bottom: 1px solid var(--border);
-            background: rgba(5, 5, 8, 0.85);
+            background: rgba(3, 3, 5, 0.85);
         }
 
         .brand { 
-            font-family: var(--font-cyber); font-weight: 900; font-size: 1.4rem; 
-            color: #fff; letter-spacing: 2px; display: flex; align-items: center; gap: 10px; text-decoration: none;
-            text-shadow: 0 0 12px rgba(0, 255, 102, 0.3);
+            font-family: var(--font-cyber); font-weight: 900; font-size: 1.5rem; 
+            color: #fff; letter-spacing: 3px; display: flex; align-items: center; gap: 12px; text-decoration: none;
+            text-shadow: 0 0 15px rgba(0, 255, 102, 0.5);
         }
 
         .brand-dot { 
-            width: 9px; height: 9px; background: var(--primary); 
+            width: 11px; height: 11px; background: var(--primary); 
             border-radius: 50%; box-shadow: var(--glow-primary); 
-            animation: pulse 2s infinite; 
+            animation: pulse 1.5s infinite; 
         }
 
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
         .back-btn {
-            padding: 8px 22px; border: 1px solid var(--border-glow);
-            background: rgba(0, 255, 102, 0.08); color: var(--primary);
-            border-radius: 20px; font-family: var(--font-cyber); font-size: 0.8rem;
-            text-decoration: none; display: flex; align-items: center; gap: 8px;
-            transition: all 0.3s ease; box-shadow: 0 0 10px rgba(0, 255, 102, 0.15); font-weight: 700;
+            padding: 9px 24px; border: 1px solid var(--border-glow);
+            background: rgba(0, 255, 102, 0.1); color: var(--primary);
+            border-radius: 20px; font-family: var(--font-cyber); font-size: 0.85rem;
+            text-decoration: none; display: flex; align-items: center; gap: 10px;
+            transition: all 0.3s ease; box-shadow: var(--glow-primary); font-weight: 900;
+            letter-spacing: 1px;
         }
-        .back-btn:hover { background: var(--primary); color: #000; box-shadow: var(--glow-primary); transform: translateY(-2px); }
+        .back-btn:hover { background: var(--primary); color: #000; box-shadow: 0 0 30px var(--primary); transform: translateY(-2px); }
 
-        .page-header { padding: 150px 20px 30px; text-align: center; }
+        .page-header { padding: 160px 20px 40px; text-align: center; }
         .page-title {
-            font-family: var(--font-cyber); font-size: clamp(1.8rem, 4.5vw, 3.2rem);
-            font-weight: 900; color: #fff; text-transform: uppercase; margin-bottom: 12px;
-            letter-spacing: 3px; text-shadow: 0 0 25px rgba(0, 255, 102, 0.3);
+            font-family: var(--font-cyber); font-size: clamp(2rem, 5vw, 3.8rem);
+            font-weight: 900; color: #fff; text-transform: uppercase; margin-bottom: 16px;
+            letter-spacing: 4px; text-shadow: 0 0 30px rgba(0, 255, 102, 0.4);
         }
         .page-subtitle { 
-            color: var(--primary); font-size: 0.95rem; font-family: var(--font-code); 
-            background: rgba(10, 16, 26, 0.85); display: inline-block; padding: 8px 20px; 
-            border-radius: 12px; border: 1px solid var(--border-glow); box-shadow: var(--glow-primary);
+            color: var(--primary); font-size: 1rem; font-family: var(--font-code); 
+            background: rgba(8, 12, 20, 0.9); display: inline-block; padding: 10px 24px; 
+            border-radius: 16px; border: 1px solid var(--border-glow); box-shadow: var(--glow-primary);
+            font-weight: 600; backdrop-filter: blur(15px);
         }
 
-        .container { max-width: 1100px; margin: 0 auto; padding: 20px 20px 80px; }
+        .container { max-width: 1150px; margin: 0 auto; padding: 10px 20px 100px; }
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 28px;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 32px; perspective: 1000px;
         }
 
         .gallery-item {
-            position: relative; border-radius: 22px; overflow: hidden;
+            position: relative; border-radius: 24px; overflow: hidden;
             background: var(--card-bg); border: 1px solid var(--border);
-            backdrop-filter: blur(20px); transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
-            display: flex; flex-direction: column; cursor: pointer;
+            backdrop-filter: blur(25px); transition: transform 0.15s ease-out, border-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            display: flex; flex-direction: column; cursor: pointer; transform-style: preserve-3d;
         }
 
+        .gallery-item::before {
+            content: ''; position: absolute; inset: 0; border-radius: 24px; padding: 2px;
+            background: linear-gradient(135deg, var(--primary), transparent, var(--accent), var(--neon-pink));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            opacity: 0.3; transition: opacity 0.4s; z-index: 5; pointer-events: none;
+        }
+
+        .gallery-item:hover::before { opacity: 1; }
+
         .gallery-item:hover {
-            transform: translateY(-8px) scale(1.02);
-            border-color: var(--border-glow); box-shadow: var(--glow-primary); background: var(--card-hover);
+            border-color: var(--primary); box-shadow: var(--glow-primary);
         }
 
         .img-wrapper {
@@ -150,33 +148,33 @@
             content: '\f002 CLICK TO ENLARGE';
             font-family: 'Font Awesome 6 Free', var(--font-cyber);
             font-weight: 900; position: absolute; inset: 0;
-            background: rgba(5, 5, 8, 0.85); color: var(--primary);
+            background: rgba(3, 3, 5, 0.85); color: var(--primary);
             display: flex; align-items: center; justify-content: center;
-            gap: 10px; font-size: 0.9rem; letter-spacing: 2px;
+            gap: 10px; font-size: 0.95rem; letter-spacing: 2px;
             opacity: 0; transition: opacity 0.35s ease;
-            backdrop-filter: blur(4px); text-shadow: var(--glow-primary);
+            backdrop-filter: blur(6px); text-shadow: var(--glow-primary);
         }
         .gallery-item:hover .img-wrapper::after { opacity: 1; }
 
         .gallery-info {
-            padding: 24px; background: rgba(10, 16, 26, 0.9);
+            padding: 28px; background: rgba(8, 12, 20, 0.95);
             border-top: 1px solid var(--border); flex-grow: 1;
         }
 
         .gallery-tag {
-            display: inline-block; padding: 5px 12px; border-radius: 12px;
-            background: rgba(0, 255, 102, 0.1); border: 1px solid rgba(0, 255, 102, 0.3);
-            color: var(--primary); font-size: 0.72rem; font-family: var(--font-code);
-            margin-bottom: 12px; font-weight: 600; box-shadow: 0 0 10px rgba(0, 255, 102, 0.1);
+            display: inline-block; padding: 6px 14px; border-radius: 12px;
+            background: rgba(0, 255, 102, 0.1); border: 1px solid rgba(0, 255, 102, 0.4);
+            color: var(--primary); font-size: 0.75rem; font-family: var(--font-code);
+            margin-bottom: 14px; font-weight: 700; box-shadow: 0 0 10px rgba(0, 255, 102, 0.15);
         }
 
-        .gallery-info h3 { color: #fff; font-size: 1.2rem; font-family: var(--font-cyber); margin-bottom: 8px; font-weight: 700; }
-        .gallery-info p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.6; }
+        .gallery-info h3 { color: #fff; font-size: 1.3rem; font-family: var(--font-cyber); margin-bottom: 10px; font-weight: 700; }
+        .gallery-info p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.6; }
 
         .image-modal {
             position: fixed; inset: 0; z-index: 99999;
-            background: rgba(5, 5, 8, 0.95);
-            backdrop-filter: blur(20px);
+            background: rgba(3, 3, 5, 0.95);
+            backdrop-filter: blur(25px);
             display: flex; align-items: center; justify-content: center;
             opacity: 0; pointer-events: none;
             transition: opacity 0.35s ease; padding: 20px; cursor: pointer;
@@ -191,41 +189,38 @@
 
         .modal-img {
             max-width: 90vw; max-height: 80vh;
-            object-fit: contain; border-radius: 14px;
+            object-fit: contain; border-radius: 16px;
             border: 1px solid var(--border-glow);
             box-shadow: var(--glow-primary);
         }
 
         .modal-caption {
-            margin-top: 15px; color: #fff; font-family: var(--font-cyber);
-            font-size: 1.05rem; text-align: center; letter-spacing: 1.5px;
-            text-shadow: var(--glow-primary);
+            margin-top: 18px; color: #fff; font-family: var(--font-cyber);
+            font-size: 1.1rem; text-align: center; letter-spacing: 2px;
+            text-shadow: var(--glow-primary); font-weight: 700;
         }
 
         .modal-close {
-            position: absolute; top: -18px; left: -18px;
-            width: 42px; height: 42px; border-radius: 50%;
-            background: rgba(10, 16, 26, 0.95); border: 1px solid var(--border-glow);
-            color: var(--primary); font-size: 1.2rem;
+            position: absolute; top: -20px; left: -20px;
+            width: 46px; height: 46px; border-radius: 50%;
+            background: rgba(8, 12, 20, 0.95); border: 1px solid var(--border-glow);
+            color: var(--primary); font-size: 1.3rem;
             display: flex; align-items: center; justify-content: center;
             transition: all 0.3s ease; cursor: pointer; box-shadow: var(--glow-primary);
         }
 
-        .modal-close:hover { background: var(--primary); color: #000; transform: scale(1.1); }
+        .modal-close:hover { background: var(--primary); color: #000; transform: scale(1.15); }
 
         @media (max-width: 768px) {
-            #cursor-dot, #cursor-outline { display: none; }
-            .modal-close { top: -12px; left: -10px; width: 36px; height: 36px; }
+            nav { padding: 15px 5%; }
+            .page-header { padding-top: 130px; }
+            .modal-close { top: -12px; left: -10px; width: 38px; height: 38px; }
         }
     </style>
 </head>
 <body>
 
-    <div id="cursor-dot"></div>
-    <div id="cursor-outline"></div>
-
     <canvas id="canvas-bg"></canvas>
-    <div class="ambient-glow"></div>
 
     <nav>
         <a href="index.html" class="brand">
@@ -243,7 +238,7 @@
     <div class="container">
         <div class="gallery-grid">
             
-            <div class="gallery-item" onclick="openLightbox('boock cover.jpg', 'Science - Middle 1 (First Term)')">
+            <div class="gallery-item tilt-card" onclick="openLightbox('boock cover.jpg', 'Science - Middle 1 (First Term)')">
                 <div class="img-wrapper">
                     <img src="boock cover.jpg" alt="Science Middle 1 First Term" class="gallery-img">
                 </div>
@@ -254,7 +249,7 @@
                 </div>
             </div>
 
-            <div class="gallery-item" onclick="openLightbox('boock cover 3.jpg', 'Science - Middle 3 (First Term)')">
+            <div class="gallery-item tilt-card" onclick="openLightbox('boock cover 3.jpg', 'Science - Middle 3 (First Term)')">
                 <div class="img-wrapper">
                     <img src="boock cover 3.jpg" alt="Science Middle 3 First Term" class="gallery-img">
                 </div>
@@ -265,7 +260,7 @@
                 </div>
             </div>
 
-            <div class="gallery-item" onclick="openLightbox('boock cover 2.jpg', 'Science - Middle 1 (2nd Term)')">
+            <div class="gallery-item tilt-card" onclick="openLightbox('boock cover 2.jpg', 'Science - Middle 1 (2nd Term)')">
                 <div class="img-wrapper">
                     <img src="boock cover 2.jpg" alt="Science Middle 1 Second Term" class="gallery-img">
                 </div>
@@ -276,7 +271,7 @@
                 </div>
             </div>
 
-            <div class="gallery-item" onclick="openLightbox('boock cover 4.jpg', 'Science - Middle 3 (2nd Term)')">
+            <div class="gallery-item tilt-card" onclick="openLightbox('boock cover 4.jpg', 'Science - Middle 3 (2nd Term)')">
                 <div class="img-wrapper">
                     <img src="boock cover 4.jpg" alt="Science Middle 3 Second Term" class="gallery-img">
                 </div>
@@ -299,17 +294,26 @@
     </div>
 
     <script>
-        // Custom Glow Cursor Logic
-        const cursorDot = document.getElementById('cursor-dot');
-        const cursorOutline = document.getElementById('cursor-outline');
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
 
         window.addEventListener('mousemove', (e) => {
-            const posX = e.clientX;
-            const posY = e.clientY;
-            cursorDot.style.left = `${posX}px`;
-            cursorDot.style.top = `${posY}px`;
-            cursorOutline.style.left = `${posX}px`;
-            cursorOutline.style.top = `${posY}px`;
+            mouseX = e.clientX; mouseY = e.clientY;
+        });
+
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                const rotateX = (-y / rect.height) * 15;
+                const rotateY = (x / rect.width) * 15;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+            });
         });
 
         const modal = document.getElementById('image-modal');
@@ -327,48 +331,108 @@
 
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightboxDirect(); });
 
-        // Canvas Cyber Particles
+        // --- CYBER PULSE PLASMA ENGINE ---
         const canvas = document.getElementById('canvas-bg');
         const ctx = canvas.getContext('2d');
-        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-        window.addEventListener('resize', resize); resize();
+        let particles = [];
+        let shockwaves = [];
 
-        let particles = Array.from({length: 50}, () => ({
-            x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-            size: Math.random() * 1.8 + 0.5, speedX: Math.random() * 0.5 - 0.25, speedY: Math.random() * 0.5 - 0.25,
-            color: Math.random() > 0.5 ? '#00ff66' : '#00d9f5'
-        }));
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
 
-        function animate() {
-            ctx.clearRect(0,0,canvas.width,canvas.height);
-            particles.forEach(p => {
-                p.x += p.speedX; p.y += p.speedY;
-                if(p.x > canvas.width) p.x = 0; if(p.x < 0) p.x = canvas.width;
-                if(p.y > canvas.height) p.y = 0; if(p.y < 0) p.y = canvas.height;
-                ctx.fillStyle = p.color; ctx.shadowBlur = 12; ctx.shadowColor = p.color;
-                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI*2); ctx.fill();
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 1.5;
+                this.speedY = (Math.random() - 0.5) * 1.5;
+                this.color = Math.random() > 0.5 ? '#00ff66' : '#00d9f5';
+            }
+            update() {
+                this.x += this.speedX; this.y += this.speedY;
+                const dx = mouseX - this.x; const dy = mouseY - this.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 200) {
+                    this.x += (dx / dist) * 2.5; this.y += (dy / dist) * 2.5;
+                }
+                if (this.x > canvas.width) this.x = 0; if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0; if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 15; ctx.shadowColor = this.color;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+            }
+        }
+
+        class Shockwave {
+            constructor(x, y, color = '#00ff66', maxR = 300) {
+                this.x = x; this.y = y; this.radius = 2; this.maxRadius = maxR;
+                this.life = 1; this.color = color; this.speed = 12;
+            }
+            update() {
+                this.radius += this.speed;
+                this.life = 1 - (this.radius / this.maxRadius);
+            }
+            draw() {
+                ctx.save();
+                ctx.strokeStyle = this.color; ctx.lineWidth = 5;
+                ctx.globalAlpha = Math.max(0, this.life);
+                ctx.shadowBlur = 40; ctx.shadowColor = this.color;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2); ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        window.addEventListener('click', (e) => {
+            shockwaves.push(new Shockwave(e.clientX, e.clientY, '#00ff66', 350));
+            setTimeout(() => { shockwaves.push(new Shockwave(e.clientX, e.clientY, '#00d9f5', 450)); }, 120);
+            setTimeout(() => { shockwaves.push(new Shockwave(e.clientX, e.clientY, '#ff0055', 550)); }, 240);
+        });
+
+        for (let i = 0; i < 75; i++) { particles.push(new Particle()); }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let ambientGrad = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 250);
+            ambientGrad.addColorStop(0, 'rgba(0, 255, 102, 0.12)');
+            ambientGrad.addColorStop(0.5, 'rgba(0, 217, 245, 0.04)');
+            ambientGrad.addColorStop(1, 'transparent');
+            ctx.fillStyle = ambientGrad;
+            ctx.beginPath(); ctx.arc(mouseX, mouseY, 250, 0, Math.PI * 2); ctx.fill();
+
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a; b < particles.length; b++) {
+                    let dx = particles[a].x - particles[b].x;
+                    let dy = particles[a].y - particles[b].y;
+                    let dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 140) {
+                        ctx.strokeStyle = `rgba(0, 255, 102, ${1 - dist / 140})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            particles.forEach(p => { p.update(); p.draw(); });
+            shockwaves.forEach((sw, index) => {
+                sw.update(); sw.draw();
+                if(sw.life <= 0) shockwaves.splice(index, 1);
             });
-            requestAnimationFrame(animate);
+            requestAnimationFrame(animateCanvas);
         }
-        animate();
-    </script>
-<script>
-    // 1. منع استخدام الكليك يمين
-    document.addEventListener('contextmenu', function (e) {
-        e.preventDefault();
-    });
+        animateCanvas();
 
-    // 2. منع اختصارات لوحة المفاتيح الشهيرة للـ Inspect
-    document.addEventListener('keydown', function (e) {
-        if (
-            e.key === 'F12' ||
-            (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) ||
-            (e.ctrlKey && (e.key === 'U' || e.key === 'u' || e.key === 'S' || e.key === 's'))
-        ) {
-            e.preventDefault();
-            return false;
-        }
-    });
+        document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) || (e.ctrlKey && (e.key === 'U' || e.key === 'u' || e.key === 'S' || e.key === 's'))) {
+                e.preventDefault(); return false;
+            }
+        });
     </script>
 </body>
 </html>
