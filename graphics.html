@@ -93,22 +93,22 @@
 
         .page-header { padding: 160px 20px 40px; text-align: center; }
         .page-title {
-            font-family: var(--font-cyber); font-size: clamp(2rem, 5vw, 3.8rem);
+            font-family: var(--font-cyber); font-size: clamp(1.8rem, 5vw, 3.8rem);
             font-weight: 900; color: #fff; text-transform: uppercase; margin-bottom: 16px;
-            letter-spacing: 4px; text-shadow: 0 0 30px rgba(0, 255, 102, 0.4);
+            letter-spacing: 3px; text-shadow: 0 0 30px rgba(0, 255, 102, 0.4);
         }
         .page-subtitle { 
-            color: var(--primary); font-size: 1rem; font-family: var(--font-code); 
-            background: rgba(8, 12, 20, 0.9); display: inline-block; padding: 10px 24px; 
+            color: var(--primary); font-size: clamp(0.85rem, 2vw, 1rem); font-family: var(--font-code); 
+            background: rgba(8, 12, 20, 0.9); display: inline-block; padding: 10px 20px; 
             border-radius: 16px; border: 1px solid var(--border-glow); box-shadow: var(--glow-primary);
-            font-weight: 600; backdrop-filter: blur(15px);
+            font-weight: 600; backdrop-filter: blur(15px); max-width: 100%; word-break: break-word;
         }
 
         .container { max-width: 1150px; margin: 0 auto; padding: 10px 20px 100px; }
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 32px; perspective: 1000px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px; perspective: 1000px;
         }
 
         .gallery-item {
@@ -128,13 +128,10 @@
         }
 
         .gallery-item:hover::before { opacity: 1; }
-
-        .gallery-item:hover {
-            border-color: var(--primary); box-shadow: var(--glow-primary);
-        }
+        .gallery-item:hover { border-color: var(--primary); box-shadow: var(--glow-primary); }
 
         .img-wrapper {
-            width: 100%; height: 320px; overflow: hidden; position: relative; background: #000;
+            width: 100%; height: 280px; overflow: hidden; position: relative; background: #000;
         }
 
         .gallery-img {
@@ -157,7 +154,7 @@
         .gallery-item:hover .img-wrapper::after { opacity: 1; }
 
         .gallery-info {
-            padding: 28px; background: rgba(8, 12, 20, 0.95);
+            padding: 24px; background: rgba(8, 12, 20, 0.95);
             border-top: 1px solid var(--border); flex-grow: 1;
         }
 
@@ -168,8 +165,8 @@
             margin-bottom: 14px; font-weight: 700; box-shadow: 0 0 10px rgba(0, 255, 102, 0.15);
         }
 
-        .gallery-info h3 { color: #fff; font-size: 1.3rem; font-family: var(--font-cyber); margin-bottom: 10px; font-weight: 700; }
-        .gallery-info p { color: var(--text-dim); font-size: 0.95rem; line-height: 1.6; }
+        .gallery-info h3 { color: #fff; font-size: 1.2rem; font-family: var(--font-cyber); margin-bottom: 10px; font-weight: 700; }
+        .gallery-info p { color: var(--text-dim); font-size: 0.9rem; line-height: 1.6; }
 
         .image-modal {
             position: fixed; inset: 0; z-index: 99999;
@@ -177,44 +174,49 @@
             backdrop-filter: blur(25px);
             display: flex; align-items: center; justify-content: center;
             opacity: 0; pointer-events: none;
-            transition: opacity 0.35s ease; padding: 20px; cursor: pointer;
+            transition: opacity 0.35s ease; padding: 15px; cursor: pointer;
         }
 
         .image-modal.active { opacity: 1; pointer-events: auto; }
 
         .modal-content-box {
-            position: relative; max-width: 90vw; max-height: 90vh;
+            position: relative; max-width: 95vw; max-height: 90vh;
             display: flex; flex-direction: column; align-items: center; cursor: default;
         }
 
         .modal-img {
-            max-width: 90vw; max-height: 80vh;
+            max-width: 90vw; max-height: 75vh;
             object-fit: contain; border-radius: 16px;
             border: 1px solid var(--border-glow);
             box-shadow: var(--glow-primary);
         }
 
         .modal-caption {
-            margin-top: 18px; color: #fff; font-family: var(--font-cyber);
-            font-size: 1.1rem; text-align: center; letter-spacing: 2px;
+            margin-top: 14px; color: #fff; font-family: var(--font-cyber);
+            font-size: clamp(0.95rem, 2vw, 1.1rem); text-align: center; letter-spacing: 1px;
             text-shadow: var(--glow-primary); font-weight: 700;
         }
 
         .modal-close {
-            position: absolute; top: -20px; left: -20px;
-            width: 46px; height: 46px; border-radius: 50%;
+            position: absolute; top: -15px; right: -10px; left: auto;
+            width: 42px; height: 42px; border-radius: 50%;
             background: rgba(8, 12, 20, 0.95); border: 1px solid var(--border-glow);
-            color: var(--primary); font-size: 1.3rem;
+            color: var(--primary); font-size: 1.2rem;
             display: flex; align-items: center; justify-content: center;
-            transition: all 0.3s ease; cursor: pointer; box-shadow: var(--glow-primary);
+            transition: all 0.3s ease; cursor: pointer; box-shadow: var(--glow-primary); z-index: 10;
         }
 
-        .modal-close:hover { background: var(--primary); color: #000; transform: scale(1.15); }
+        .modal-close:hover { background: var(--primary); color: #000; transform: scale(1.1); }
 
         @media (max-width: 768px) {
-            nav { padding: 15px 5%; }
-            .page-header { padding-top: 130px; }
-            .modal-close { top: -12px; left: -10px; width: 38px; height: 38px; }
+            nav { padding: 12px 4%; }
+            .brand { font-size: 1.2rem; gap: 8px; }
+            .back-btn { padding: 7px 14px; font-size: 0.75rem; gap: 6px; }
+            .page-header { padding-top: 120px; padding-bottom: 30px; }
+            .gallery-grid { grid-template-columns: 1fr; gap: 20px; }
+            .img-wrapper { height: 240px; }
+            .modal-close { top: -18px; right: 0px; width: 38px; height: 38px; }
+            .img-wrapper::after { opacity: 1; background: rgba(3, 3, 5, 0.4); font-size: 0.8rem; }
         }
     </style>
 </head>
@@ -227,7 +229,7 @@
             <div class="brand-dot"></div>
             NOUR.EXE
         </a>
-        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> BACK TO HOME</a>
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> BACK</a>
     </nav>
 
     <div class="page-header">
@@ -301,20 +303,23 @@
             mouseX = e.clientX; mouseY = e.clientY;
         });
 
-        document.querySelectorAll('.tilt-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-                const rotateX = (-y / rect.height) * 15;
-                const rotateY = (x / rect.width) * 15;
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-            });
+        // تشغيل تأثير Tilt للديسكتاوب فقط لتجنب الشلل على هواتف اللمس
+        if (window.matchMedia('(hover: hover)').matches) {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    const rotateX = (-y / rect.height) * 12;
+                    const rotateY = (x / rect.width) * 12;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
 
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                });
             });
-        });
+        }
 
         const modal = document.getElementById('image-modal');
         const modalImg = document.getElementById('modal-img');
@@ -331,7 +336,6 @@
 
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightboxDirect(); });
 
-        // --- CYBER PULSE PLASMA ENGINE ---
         const canvas = document.getElementById('canvas-bg');
         const ctx = canvas.getContext('2d');
         let particles = [];
@@ -354,23 +358,23 @@
                 this.x += this.speedX; this.y += this.speedY;
                 const dx = mouseX - this.x; const dy = mouseY - this.y;
                 const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 200) {
-                    this.x += (dx / dist) * 2.5; this.y += (dy / dist) * 2.5;
+                if (dist < 150) {
+                    this.x += (dx / dist) * 2; this.y += (dy / dist) * 2;
                 }
                 if (this.x > canvas.width) this.x = 0; if (this.x < 0) this.x = canvas.width;
                 if (this.y > canvas.height) this.y = 0; if (this.y < 0) this.y = canvas.height;
             }
             draw() {
                 ctx.fillStyle = this.color;
-                ctx.shadowBlur = 15; ctx.shadowColor = this.color;
+                ctx.shadowBlur = 10; ctx.shadowColor = this.color;
                 ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
             }
         }
 
         class Shockwave {
-            constructor(x, y, color = '#00ff66', maxR = 300) {
+            constructor(x, y, color = '#00ff66', maxR = 250) {
                 this.x = x; this.y = y; this.radius = 2; this.maxRadius = maxR;
-                this.life = 1; this.color = color; this.speed = 12;
+                this.life = 1; this.color = color; this.speed = 10;
             }
             update() {
                 this.radius += this.speed;
@@ -378,39 +382,38 @@
             }
             draw() {
                 ctx.save();
-                ctx.strokeStyle = this.color; ctx.lineWidth = 5;
+                ctx.strokeStyle = this.color; ctx.lineWidth = 3;
                 ctx.globalAlpha = Math.max(0, this.life);
-                ctx.shadowBlur = 40; ctx.shadowColor = this.color;
+                ctx.shadowBlur = 20; ctx.shadowColor = this.color;
                 ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2); ctx.stroke();
                 ctx.restore();
             }
         }
 
         window.addEventListener('click', (e) => {
-            shockwaves.push(new Shockwave(e.clientX, e.clientY, '#00ff66', 350));
-            setTimeout(() => { shockwaves.push(new Shockwave(e.clientX, e.clientY, '#00d9f5', 450)); }, 120);
-            setTimeout(() => { shockwaves.push(new Shockwave(e.clientX, e.clientY, '#ff0055', 550)); }, 240);
+            shockwaves.push(new Shockwave(e.clientX, e.clientY, '#00ff66', 250));
+            setTimeout(() => { shockwaves.push(new Shockwave(e.clientX, e.clientY, '#00d9f5', 350)); }, 120);
         });
 
-        for (let i = 0; i < 75; i++) { particles.push(new Particle()); }
+        const particleCount = window.innerWidth < 768 ? 35 : 75;
+        for (let i = 0; i < particleCount; i++) { particles.push(new Particle()); }
 
         function animateCanvas() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            let ambientGrad = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 250);
-            ambientGrad.addColorStop(0, 'rgba(0, 255, 102, 0.12)');
-            ambientGrad.addColorStop(0.5, 'rgba(0, 217, 245, 0.04)');
+            let ambientGrad = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 200);
+            ambientGrad.addColorStop(0, 'rgba(0, 255, 102, 0.1)');
             ambientGrad.addColorStop(1, 'transparent');
             ctx.fillStyle = ambientGrad;
-            ctx.beginPath(); ctx.arc(mouseX, mouseY, 250, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(mouseX, mouseY, 200, 0, Math.PI * 2); ctx.fill();
 
             for (let a = 0; a < particles.length; a++) {
                 for (let b = a; b < particles.length; b++) {
                     let dx = particles[a].x - particles[b].x;
                     let dy = particles[a].y - particles[b].y;
                     let dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 140) {
-                        ctx.strokeStyle = `rgba(0, 255, 102, ${1 - dist / 140})`;
-                        ctx.lineWidth = 0.8;
+                    if (dist < 110) {
+                        ctx.strokeStyle = `rgba(0, 255, 102, ${1 - dist / 110})`;
+                        ctx.lineWidth = 0.6;
                         ctx.beginPath();
                         ctx.moveTo(particles[a].x, particles[a].y);
                         ctx.lineTo(particles[b].x, particles[b].y);

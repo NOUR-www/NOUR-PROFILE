@@ -68,13 +68,13 @@
         }
 
         .brand { 
-            font-family: var(--font-cyber); font-weight: 900; font-size: 1.5rem; 
-            color: #fff; letter-spacing: 3px; text-decoration: none; display: flex; align-items: center; gap: 12px;
+            font-family: var(--font-cyber); font-weight: 900; font-size: 1.4rem; 
+            color: #fff; letter-spacing: 2px; text-decoration: none; display: flex; align-items: center; gap: 10px;
             text-shadow: 0 0 15px rgba(0, 255, 102, 0.5);
         }
 
         .brand-dot { 
-            width: 11px; height: 11px; background: var(--primary); 
+            width: 10px; height: 10px; background: var(--primary); 
             border-radius: 50%; box-shadow: var(--glow-primary); 
             animation: pulse 1.5s infinite; 
         }
@@ -82,33 +82,33 @@
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
         .back-btn {
-            display: inline-flex; align-items: center; gap: 10px;
-            padding: 9px 24px; border: 1px solid var(--border-glow);
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 18px; border: 1px solid var(--border-glow);
             background: rgba(0, 255, 102, 0.1); color: var(--primary);
             font-weight: 900; font-family: var(--font-cyber);
-            border-radius: 20px; text-decoration: none; font-size: 0.85rem;
+            border-radius: 20px; text-decoration: none; font-size: 0.8rem;
             transition: all 0.3s ease; box-shadow: var(--glow-primary);
             letter-spacing: 1px;
         }
-        .back-btn:hover { background: var(--primary); color: #000; box-shadow: 0 0 30px var(--primary); transform: translateY(-2px); }
+        .back-btn:hover { background: var(--primary); color: #000; box-shadow: 0 0 30px var(--primary); }
 
-        .container { max-width: 1150px; margin: 0 auto; padding: 160px 20px 100px; }
+        .container { max-width: 1150px; margin: 0 auto; padding: 140px 20px 80px; }
 
-        .page-title { text-align: center; margin-bottom: 60px; }
+        .page-title { text-align: center; margin-bottom: 50px; }
         .page-title h1 {
-            font-family: var(--font-cyber); font-size: clamp(2rem, 5vw, 3.8rem);
-            color: #fff; font-weight: 900; letter-spacing: 4px;
+            font-family: var(--font-cyber); font-size: clamp(1.8rem, 5vw, 3.8rem);
+            color: #fff; font-weight: 900; letter-spacing: 3px;
             text-shadow: 0 0 30px rgba(0, 255, 102, 0.4);
         }
         .page-title p {
-            color: var(--primary); font-family: var(--font-code); margin-top: 14px; font-size: 1rem;
-            background: rgba(8, 12, 20, 0.9); display: inline-block; padding: 10px 24px;
+            color: var(--primary); font-family: var(--font-code); margin-top: 14px; font-size: clamp(0.85rem, 2vw, 1rem);
+            background: rgba(8, 12, 20, 0.9); display: inline-block; padding: 8px 20px;
             border-radius: 16px; border: 1px solid var(--border-glow); box-shadow: var(--glow-primary);
-            font-weight: 600; backdrop-filter: blur(15px);
+            font-weight: 600; backdrop-filter: blur(15px); max-width: 95vw; word-break: break-word;
         }
 
         .projects-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
             perspective: 1000px;
         }
 
@@ -129,49 +129,46 @@
         }
 
         .project-card:hover::before { opacity: 1; }
-
-        .project-card:hover {
-            border-color: var(--primary); box-shadow: var(--glow-primary);
-        }
+        .project-card:hover { border-color: var(--primary); box-shadow: var(--glow-primary); }
 
         .project-banner {
-            width: 100%; height: 210px; background: rgba(0, 255, 102, 0.04);
+            width: 100%; height: 180px; background: rgba(0, 255, 102, 0.04);
             border-bottom: 1px solid var(--border); position: relative;
             display: flex; align-items: center; justify-content: center; overflow: hidden;
         }
         .project-banner i {
-            font-size: 4.2rem; color: var(--primary); opacity: 0.9;
+            font-size: 3.5rem; color: var(--primary); opacity: 0.9;
             filter: drop-shadow(0 0 20px var(--primary)); transition: 0.4s ease;
         }
-        .project-card:hover .project-banner i { transform: scale(1.15) rotate(-5deg); filter: drop-shadow(0 0 35px var(--primary)); }
 
-        .project-body { padding: 30px; flex: 1; display: flex; flex-direction: column; }
+        .project-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
         
-        .project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+        .project-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
         .tag {
-            padding: 6px 14px; background: rgba(0, 255, 102, 0.1);
-            border: 1px solid rgba(0, 255, 102, 0.3); border-radius: 12px;
-            font-family: var(--font-code); font-size: 0.78rem; color: var(--primary); font-weight: 700;
+            padding: 5px 12px; background: rgba(0, 255, 102, 0.1);
+            border: 1px solid rgba(0, 255, 102, 0.3); border-radius: 10px;
+            font-family: var(--font-code); font-size: 0.72rem; color: var(--primary); font-weight: 700;
         }
 
-        .project-title { font-family: var(--font-cyber); font-size: 1.35rem; color: #fff; margin-bottom: 12px; font-weight: 700; }
-        .project-desc { color: var(--text-dim); font-size: 0.95rem; line-height: 1.7; margin-bottom: 25px; flex: 1; }
+        .project-title { font-family: var(--font-cyber); font-size: 1.2rem; color: #fff; margin-bottom: 10px; font-weight: 700; }
+        .project-desc { color: var(--text-dim); font-size: 0.88rem; line-height: 1.6; margin-bottom: 20px; flex: 1; }
 
         .project-link {
-            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-            width: 100%; padding: 18px; background: var(--primary);
-            color: #000; border-radius: 16px; text-decoration: none; font-weight: 900;
-            font-family: var(--font-cyber); font-size: 0.95rem; transition: all 0.3s ease;
-            box-shadow: 0 0 25px rgba(0, 255, 102, 0.4); text-transform: uppercase;
-            letter-spacing: 1.5px;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; padding: 14px; background: var(--primary);
+            color: #000; border-radius: 14px; text-decoration: none; font-weight: 900;
+            font-family: var(--font-cyber); font-size: 0.85rem; transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.4); text-transform: uppercase;
+            letter-spacing: 1px;
         }
-        .project-link:hover {
-            box-shadow: 0 0 45px var(--primary); transform: translateY(-3px); background: #2effb3;
-        }
+        .project-link:hover { box-shadow: 0 0 35px var(--primary); background: #2effb3; }
 
         @media (max-width: 768px) {
-            nav { padding: 15px 5%; }
-            .container { padding-top: 130px; }
+            nav { padding: 12px 4%; }
+            .container { padding-top: 110px; }
+            .brand { font-size: 1.2rem; }
+            .back-btn { padding: 6px 12px; font-size: 0.75rem; }
+            .projects-grid { grid-template-columns: 1fr; gap: 20px; }
         }
     </style>
 </head>
@@ -184,7 +181,7 @@
             <div class="brand-dot"></div>
             NOUR.EXE
         </a>
-        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> BACK TO HOME</a>
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> BACK</a>
     </nav>
 
     <div class="container">
@@ -278,22 +275,23 @@
             mouseX = e.clientX; mouseY = e.clientY;
         });
 
-        document.querySelectorAll('.tilt-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-                const rotateX = (-y / rect.height) * 15;
-                const rotateY = (x / rect.width) * 15;
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-            });
+        if (window.matchMedia('(hover: hover)').matches) {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    const rotateX = (-y / rect.height) * 12;
+                    const rotateY = (x / rect.width) * 12;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
 
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                });
             });
-        });
+        }
 
-        // --- CYBER PULSE PLASMA ENGINE ---
         const canvas = document.getElementById('canvas-bg');
         const ctx = canvas.getContext('2d');
         let particles = [];
@@ -316,23 +314,23 @@
                 this.x += this.speedX; this.y += this.speedY;
                 const dx = mouseX - this.x; const dy = mouseY - this.y;
                 const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 200) {
-                    this.x += (dx / dist) * 2.5; this.y += (dy / dist) * 2.5;
+                if (dist < 150) {
+                    this.x += (dx / dist) * 2; this.y += (dy / dist) * 2;
                 }
                 if (this.x > canvas.width) this.x = 0; if (this.x < 0) this.x = canvas.width;
                 if (this.y > canvas.height) this.y = 0; if (this.y < 0) this.y = canvas.height;
             }
             draw() {
                 ctx.fillStyle = this.color;
-                ctx.shadowBlur = 15; ctx.shadowColor = this.color;
+                ctx.shadowBlur = 10; ctx.shadowColor = this.color;
                 ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
             }
         }
 
         class Shockwave {
-            constructor(x, y, color = '#00ff66', maxR = 300) {
+            constructor(x, y, color = '#00ff66', maxR = 250) {
                 this.x = x; this.y = y; this.radius = 2; this.maxRadius = maxR;
-                this.life = 1; this.color = color; this.speed = 12;
+                this.life = 1; this.color = color; this.speed = 10;
             }
             update() {
                 this.radius += this.speed;
@@ -340,39 +338,38 @@
             }
             draw() {
                 ctx.save();
-                ctx.strokeStyle = this.color; ctx.lineWidth = 5;
+                ctx.strokeStyle = this.color; ctx.lineWidth = 3;
                 ctx.globalAlpha = Math.max(0, this.life);
-                ctx.shadowBlur = 40; ctx.shadowColor = this.color;
+                ctx.shadowBlur = 20; ctx.shadowColor = this.color;
                 ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2); ctx.stroke();
                 ctx.restore();
             }
         }
 
         window.addEventListener('click', (e) => {
-            shockwaves.push(new Shockwave(e.clientX, e.clientY, '#00ff66', 350));
-            setTimeout(() => { shockwaves.push(new Shockwave(e.clientX, e.clientY, '#00d9f5', 450)); }, 120);
-            setTimeout(() => { shockwaves.push(new Shockwave(e.clientX, e.clientY, '#ff0055', 550)); }, 240);
+            shockwaves.push(new Shockwave(e.clientX, e.clientY, '#00ff66', 250));
+            setTimeout(() => { shockwaves.push(new Shockwave(e.clientX, e.clientY, '#00d9f5', 350)); }, 120);
         });
 
-        for (let i = 0; i < 75; i++) { particles.push(new Particle()); }
+        const particleCount = window.innerWidth < 768 ? 35 : 75;
+        for (let i = 0; i < particleCount; i++) { particles.push(new Particle()); }
 
         function animateCanvas() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            let ambientGrad = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 250);
-            ambientGrad.addColorStop(0, 'rgba(0, 255, 102, 0.12)');
-            ambientGrad.addColorStop(0.5, 'rgba(0, 217, 245, 0.04)');
+            let ambientGrad = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 200);
+            ambientGrad.addColorStop(0, 'rgba(0, 255, 102, 0.1)');
             ambientGrad.addColorStop(1, 'transparent');
             ctx.fillStyle = ambientGrad;
-            ctx.beginPath(); ctx.arc(mouseX, mouseY, 250, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(mouseX, mouseY, 200, 0, Math.PI * 2); ctx.fill();
 
             for (let a = 0; a < particles.length; a++) {
                 for (let b = a; b < particles.length; b++) {
                     let dx = particles[a].x - particles[b].x;
                     let dy = particles[a].y - particles[b].y;
                     let dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 140) {
-                        ctx.strokeStyle = `rgba(0, 255, 102, ${1 - dist / 140})`;
-                        ctx.lineWidth = 0.8;
+                    if (dist < 110) {
+                        ctx.strokeStyle = `rgba(0, 255, 102, ${1 - dist / 110})`;
+                        ctx.lineWidth = 0.6;
                         ctx.beginPath();
                         ctx.moveTo(particles[a].x, particles[a].y);
                         ctx.lineTo(particles[b].x, particles[b].y);
