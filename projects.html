@@ -1,397 +1,50 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" id="main-html">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOUR AMR | My Projects</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
-    
-    <style>
-        :root { 
-            --primary: #00ff66;
-            --accent: #00d9f5;
-            --neon-pink: #ff0055;
-            --bg: #030305; 
-            --card-bg: rgba(8, 12, 20, 0.85);
-            --border: rgba(0, 255, 102, 0.25);
-            --border-glow: rgba(0, 255, 102, 0.8);
-            --text: #f1f5f9; 
-            --text-dim: #94a3b8;
-            
-            --glow-primary: 0 0 35px rgba(0, 255, 102, 0.7);
-            --glow-accent: 0 0 30px rgba(0, 217, 245, 0.5);
-
-            --font-main: 'Plus Jakarta Sans', 'Cairo', sans-serif;
-            --font-cyber: 'Orbitron', 'Cairo', sans-serif;
-            --font-code: 'Fira Code', monospace;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body { 
-            background-color: var(--bg); 
-            background-image: 
-                radial-gradient(circle at 50% 30%, rgba(0, 255, 102, 0.15) 0%, transparent 70%),
-                linear-gradient(rgba(0, 255, 102, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 102, 0.05) 1px, transparent 1px);
-            background-size: 100% 100%, 30px 30px, 30px 30px;
-            background-attachment: fixed;
-            color: var(--text); 
-            font-family: var(--font-main); 
-            overflow-x: hidden;
-            position: relative;
-            min-height: 100vh;
-        }
-
-        body::before {
-            content: "";
-            position: fixed; top: 0; left: 0; width: 100%; height: 3px;
-            background: linear-gradient(90deg, transparent, var(--primary), var(--accent), var(--neon-pink), transparent);
-            z-index: 99990; opacity: 0.7;
-            animation: scanline 4s linear infinite;
-            pointer-events: none;
-        }
-        @keyframes scanline { 0% { top: -10px; } 100% { top: 100vh; } }
-
-        #canvas-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2; pointer-events: none; }
-
-        nav {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 18px 8%; position: fixed; top: 0; width: 100%; z-index: 100;
-            backdrop-filter: blur(25px); border-bottom: 1px solid var(--border);
-            background: rgba(3, 3, 5, 0.85);
-        }
-
-        .brand { 
-            font-family: var(--font-cyber); font-weight: 900; font-size: 1.4rem; 
-            color: #fff; letter-spacing: 2px; text-decoration: none; display: flex; align-items: center; gap: 10px;
-            text-shadow: 0 0 15px rgba(0, 255, 102, 0.5);
-        }
-
-        .brand-dot { 
-            width: 10px; height: 10px; background: var(--primary); 
-            border-radius: 50%; box-shadow: var(--glow-primary); 
-            animation: pulse 1.5s infinite; 
-        }
-
-        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-        .back-btn {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 8px 18px; border: 1px solid var(--border-glow);
-            background: rgba(0, 255, 102, 0.1); color: var(--primary);
-            font-weight: 900; font-family: var(--font-cyber);
-            border-radius: 20px; text-decoration: none; font-size: 0.8rem;
-            transition: all 0.3s ease; box-shadow: var(--glow-primary);
-            letter-spacing: 1px;
-        }
-        .back-btn:hover { background: var(--primary); color: #000; box-shadow: 0 0 30px var(--primary); }
-
-        .container { max-width: 1150px; margin: 0 auto; padding: 140px 20px 80px; }
-
-        .page-title { text-align: center; margin-bottom: 50px; }
-        .page-title h1 {
-            font-family: var(--font-cyber); font-size: clamp(1.8rem, 5vw, 3.8rem);
-            color: #fff; font-weight: 900; letter-spacing: 3px;
-            text-shadow: 0 0 30px rgba(0, 255, 102, 0.4);
-        }
-        .page-title p {
-            color: var(--primary); font-family: var(--font-code); margin-top: 14px; font-size: clamp(0.85rem, 2vw, 1rem);
-            background: rgba(8, 12, 20, 0.9); display: inline-block; padding: 8px 20px;
-            border-radius: 16px; border: 1px solid var(--border-glow); box-shadow: var(--glow-primary);
-            font-weight: 600; backdrop-filter: blur(15px); max-width: 95vw; word-break: break-word;
-        }
-
-        .projects-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
-            perspective: 1000px;
-        }
-
-        .project-card {
-            background: var(--card-bg); border: 1px solid var(--border);
-            border-radius: 24px; overflow: hidden; backdrop-filter: blur(25px);
-            transition: transform 0.15s ease-out, border-color 0.3s, box-shadow 0.3s;
-            position: relative; display: flex; flex-direction: column;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.8); transform-style: preserve-3d;
-        }
-
-        .project-card::before {
-            content: ''; position: absolute; inset: 0; border-radius: 24px; padding: 2px;
-            background: linear-gradient(135deg, var(--primary), transparent, var(--accent), var(--neon-pink));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor; mask-composite: exclude;
-            opacity: 0.3; transition: opacity 0.4s; z-index: 5; pointer-events: none;
-        }
-
-        .project-card:hover::before { opacity: 1; }
-        .project-card:hover { border-color: var(--primary); box-shadow: var(--glow-primary); }
-
-        .project-banner {
-            width: 100%; height: 180px; background: rgba(0, 255, 102, 0.04);
-            border-bottom: 1px solid var(--border); position: relative;
-            display: flex; align-items: center; justify-content: center; overflow: hidden;
-        }
-        .project-banner i {
-            font-size: 3.5rem; color: var(--primary); opacity: 0.9;
-            filter: drop-shadow(0 0 20px var(--primary)); transition: 0.4s ease;
-        }
-
-        .project-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
-        
-        .project-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
-        .tag {
-            padding: 5px 12px; background: rgba(0, 255, 102, 0.1);
-            border: 1px solid rgba(0, 255, 102, 0.3); border-radius: 10px;
-            font-family: var(--font-code); font-size: 0.72rem; color: var(--primary); font-weight: 700;
-        }
-
-        .project-title { font-family: var(--font-cyber); font-size: 1.2rem; color: #fff; margin-bottom: 10px; font-weight: 700; }
-        .project-desc { color: var(--text-dim); font-size: 0.88rem; line-height: 1.6; margin-bottom: 20px; flex: 1; }
-
-        .project-link {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            width: 100%; padding: 14px; background: var(--primary);
-            color: #000; border-radius: 14px; text-decoration: none; font-weight: 900;
-            font-family: var(--font-cyber); font-size: 0.85rem; transition: all 0.3s ease;
-            box-shadow: 0 0 20px rgba(0, 255, 102, 0.4); text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .project-link:hover { box-shadow: 0 0 35px var(--primary); background: #2effb3; }
-
-        @media (max-width: 768px) {
-            nav { padding: 12px 4%; }
-            .container { padding-top: 110px; }
-            .brand { font-size: 1.2rem; }
-            .back-btn { padding: 6px 12px; font-size: 0.75rem; }
-            .projects-grid { grid-template-columns: 1fr; gap: 20px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nour Amr | Projects</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600&family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <canvas id="canvas-bg"></canvas>
+<nav><a class="pill" href="index.html">NOUR.EXE</a><button class="pill" id="lang">عربي</button></nav>
+<main>
+<h2 data-ar="مشاريع البرمجة">Software projects</h2>
+<section class="grid">
+<div class="fly"><article class="card">
+  <span class="icon"><i class="fas fa-graduation-cap"></i></span>
+  <div class="tags"><span>HTML/CSS</span><span>JavaScript</span><span>Education</span></div>
+  <h3>Mr. Amr Tanash Platform</h3>
+  <p data-ar="منصة تعليمية متكاملة لمناهج العلوم من الصف الخامس للثامن، بواجهة سهلة وتنظيم للدروس والامتحانات.">Comprehensive educational platform for Science curricula from Grade 5 to Grade 8, with an intuitive interface and organized lessons and exams.</p>
+  <a class="pill hot" href="https://nour-www.github.io/MR.AMR-TANASH/" target="_blank" rel="noopener" data-ar="معاينة مباشرة">Live preview</a>
+</article></div>
+<div class="fly"><article class="card">
+  <span class="icon"><i class="fas fa-store"></i></span>
+  <div class="tags"><span>Mock Brand</span><span>Template</span><span>UI/UX</span></div>
+  <h3>High-End Fashion Store</h3>
+  <p data-ar="قالب لبراند أزياء تجريبي بتصميم فاخر وعناصر تفاعلية لعرض مهارات الفرونت إند.">Fashion mock brand template with a luxurious aesthetic and interactive UI, built to showcase front-end skills.</p>
+  <a class="pill hot" href="https://nour-www.github.io/modern-high-end-fashion-template/" target="_blank" rel="noopener" data-ar="معاينة مباشرة">Live preview</a>
+</article></div>
+<div class="fly"><article class="card">
+  <span class="icon"><i class="fas fa-oil-well"></i></span>
+  <div class="tags"><span>Corporate</span><span>Template</span><span>Energy</span></div>
+  <h3>Petroleum Company Profile</h3>
+  <p data-ar="قالب موقع لشركة طاقة، متجاوب مع الموبايل بطابع صناعي لعرض الحلول والمشاريع.">Mobile-responsive corporate energy website template with industrial aesthetics, for enterprise solutions and project showcases.</p>
+  <a class="pill hot" href="https://nour-www.github.io/petro-tamplate/" target="_blank" rel="noopener" data-ar="معاينة مباشرة">Live preview</a>
+</article></div>
+<div class="fly"><article class="card">
+  <span class="icon"><i class="fas fa-clock"></i></span>
+  <div class="tags"><span>Luxury Brand</span><span>Template</span><span>E-Commerce</span></div>
+  <h3>GNOMON Luxury Watches</h3>
+  <p data-ar="قالب ساعات فاخرة بخطوط راقية وعرض منتجات بسيط وواجهة تفاعلية للتجارة الإلكترونية.">Luxury timepiece template with high-end typography, minimalist product displays, and interactive UI for e-commerce.</p>
+  <a class="pill hot" href="https://nour-www.github.io/gnomon-luxury-watch" target="_blank" rel="noopener" data-ar="معاينة مباشرة">Live preview</a>
+</article></div>
+</section>
+</main>
 
-    <nav>
-        <a href="index.html" class="brand">
-            <div class="brand-dot"></div>
-            NOUR.EXE
-        </a>
-        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> BACK</a>
-    </nav>
-
-    <div class="container">
-        <div class="page-title">
-            <h1>SOFTWARE PROJECTS</h1>
-            <p>&gt; Software Applications & Development Gallery</p>
-        </div>
-
-        <div class="projects-grid">
-            
-            <div class="project-card tilt-card">
-                <div class="project-banner">
-                    <i class="fas fa-graduation-cap"></i>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="tag">HTML/CSS</span>
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">Education</span>
-                    </div>
-                    <h3 class="project-title">Mr. Amr Tanash Platform</h3>
-                    <p class="project-desc">Comprehensive educational platform tailored for Science curricula spanning Grade 5 to Grade 8, featuring an intuitive interface and organized navigation for lessons and exams.</p>
-                    <a href="https://nour-www.github.io/MR.AMR-TANASH/" target="_blank" class="project-link">
-                        LIVE PREVIEW <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card tilt-card">
-                <div class="project-banner">
-                    <i class="fas fa-store"></i>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="tag">Mock Brand</span>
-                        <span class="tag">Template</span>
-                        <span class="tag">UI/UX</span>
-                    </div>
-                    <h3 class="project-title">High-End Fashion Store</h3>
-                    <p class="project-desc">Advanced high-end fashion mock brand template featuring a luxurious aesthetic and interactive UI elements, designed to showcase professional front-end development skills.</p>
-                    <a href="https://nour-www.github.io/modern-high-end-fashion-template/" target="_blank" class="project-link">
-                        LIVE PREVIEW <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card tilt-card">
-                <div class="project-banner">
-                    <i class="fas fa-oil-well"></i>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="tag">Corporate</span>
-                        <span class="tag">Template</span>
-                        <span class="tag">Energy</span>
-                    </div>
-                    <h3 class="project-title">Petroleum Company Profile</h3>
-                    <p class="project-desc">Professional corporate energy website template built with a mobile-responsive design and industrial aesthetics, tailored to display enterprise solutions and project showcases.</p>
-                    <a href="https://nour-www.github.io/petro-tamplate/" target="_blank" class="project-link">
-                        LIVE PREVIEW <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card tilt-card">
-                <div class="project-banner">
-                    <i class="fas fa-clock"></i>
-                </div>
-                <div class="project-body">
-                    <div class="project-tags">
-                        <span class="tag">Luxury Brand</span>
-                        <span class="tag">Template</span>
-                        <span class="tag">E-Commerce</span>
-                    </div>
-                    <h3 class="project-title">GNOMON Luxury Watches</h3>
-                    <p class="project-desc">Premium luxury timepiece template featuring high-end typography, minimalist product displays, and interactive UI design engineered for luxury e-commerce showcases.</p>
-                    <a href="https://nour-www.github.io/gnomon-luxury-watch" target="_blank" class="project-link">
-                        LIVE PREVIEW <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </div>
-            </div>
-
-        </div>
-    </div>
-
-    <script>
-        let mouseX = window.innerWidth / 2;
-        let mouseY = window.innerHeight / 2;
-
-        window.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX; mouseY = e.clientY;
-        });
-
-        if (window.matchMedia('(hover: hover)').matches) {
-            document.querySelectorAll('.tilt-card').forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left - rect.width / 2;
-                    const y = e.clientY - rect.top - rect.height / 2;
-                    const rotateX = (-y / rect.height) * 12;
-                    const rotateY = (x / rect.width) * 12;
-                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-                });
-
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-                });
-            });
-        }
-
-        const canvas = document.getElementById('canvas-bg');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        let shockwaves = [];
-
-        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2 + 0.5;
-                this.speedX = (Math.random() - 0.5) * 1.5;
-                this.speedY = (Math.random() - 0.5) * 1.5;
-                this.color = Math.random() > 0.5 ? '#00ff66' : '#00d9f5';
-            }
-            update() {
-                this.x += this.speedX; this.y += this.speedY;
-                const dx = mouseX - this.x; const dy = mouseY - this.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 150) {
-                    this.x += (dx / dist) * 2; this.y += (dy / dist) * 2;
-                }
-                if (this.x > canvas.width) this.x = 0; if (this.x < 0) this.x = canvas.width;
-                if (this.y > canvas.height) this.y = 0; if (this.y < 0) this.y = canvas.height;
-            }
-            draw() {
-                ctx.fillStyle = this.color;
-                ctx.shadowBlur = 10; ctx.shadowColor = this.color;
-                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
-            }
-        }
-
-        class Shockwave {
-            constructor(x, y, color = '#00ff66', maxR = 250) {
-                this.x = x; this.y = y; this.radius = 2; this.maxRadius = maxR;
-                this.life = 1; this.color = color; this.speed = 10;
-            }
-            update() {
-                this.radius += this.speed;
-                this.life = 1 - (this.radius / this.maxRadius);
-            }
-            draw() {
-                ctx.save();
-                ctx.strokeStyle = this.color; ctx.lineWidth = 3;
-                ctx.globalAlpha = Math.max(0, this.life);
-                ctx.shadowBlur = 20; ctx.shadowColor = this.color;
-                ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2); ctx.stroke();
-                ctx.restore();
-            }
-        }
-
-        window.addEventListener('click', (e) => {
-            shockwaves.push(new Shockwave(e.clientX, e.clientY, '#00ff66', 250));
-            setTimeout(() => { shockwaves.push(new Shockwave(e.clientX, e.clientY, '#00d9f5', 350)); }, 120);
-        });
-
-        const particleCount = window.innerWidth < 768 ? 35 : 75;
-        for (let i = 0; i < particleCount; i++) { particles.push(new Particle()); }
-
-        function animateCanvas() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            let ambientGrad = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 200);
-            ambientGrad.addColorStop(0, 'rgba(0, 255, 102, 0.1)');
-            ambientGrad.addColorStop(1, 'transparent');
-            ctx.fillStyle = ambientGrad;
-            ctx.beginPath(); ctx.arc(mouseX, mouseY, 200, 0, Math.PI * 2); ctx.fill();
-
-            for (let a = 0; a < particles.length; a++) {
-                for (let b = a; b < particles.length; b++) {
-                    let dx = particles[a].x - particles[b].x;
-                    let dy = particles[a].y - particles[b].y;
-                    let dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 110) {
-                        ctx.strokeStyle = `rgba(0, 255, 102, ${1 - dist / 110})`;
-                        ctx.lineWidth = 0.6;
-                        ctx.beginPath();
-                        ctx.moveTo(particles[a].x, particles[a].y);
-                        ctx.lineTo(particles[b].x, particles[b].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-            particles.forEach(p => { p.update(); p.draw(); });
-            shockwaves.forEach((sw, index) => {
-                sw.update(); sw.draw();
-                if(sw.life <= 0) shockwaves.splice(index, 1);
-            });
-            requestAnimationFrame(animateCanvas);
-        }
-        animateCanvas();
-
-        document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) || (e.ctrlKey && (e.key === 'U' || e.key === 'u' || e.key === 'S' || e.key === 's'))) {
-                e.preventDefault(); return false;
-            }
-        });
-    </script>
+<script src="script.js"></script>
 </body>
 </html>

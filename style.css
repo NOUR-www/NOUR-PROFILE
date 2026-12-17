@@ -1,296 +1,149 @@
-:root { 
-    --neon-green: #00ff66; 
-    --neon-green-glow: rgba(0, 255, 102, 0.5);
-    --pure-white: #ffffff; 
-    --deep-black: #050508;
-    --card-bg: rgba(10, 16, 26, 0.75);
-    --glass-border: rgba(0, 255, 102, 0.2);
-}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#070707;--text:#f2efe9;--dim:#8f8b85;--line:#ffffff17;--warm:#d99a55}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'El Messiri',sans-serif;font-size:1.05rem;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Bodoni Moda','El Messiri',serif;font-weight:500}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;position:relative;z-index:5}
+main{max-width:1150px;margin:auto;padding:0 22px 60px}
+.pill{display:inline-block;background:none;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 22px;font:600 1rem 'El Messiri',sans-serif;cursor:pointer;transition:.3s}
+.pill:hover,.pill.hot{background:var(--text);color:var(--bg)}
+.hero{position:relative;height:calc(100vh - 80px);min-height:640px;width:100vw;margin-inline-start:calc(50% - 50vw);overflow:hidden;--mx:0;--my:0;background:radial-gradient(ellipse 34% 75% at var(--spot,66%) 25%,#d99a5566,#3a220f44 55%,transparent 75%)}
+.scene{position:absolute;bottom:0;inset-inline-start:40%;width:58%;height:96%}
+.scene img{position:absolute;bottom:0;left:50%;height:var(--h);translate:calc(-50% + var(--x,0px) + var(--mx)*var(--d));transition:translate .3s ease-out}
+.watch{--d:-14px;filter:brightness(0) drop-shadow(var(--rim) 0 2px #d99a5588);scale:var(--flip,1) 1}
+.me{--d:12px;--h:92%;z-index:3;filter:drop-shadow(0 0 22px #d99a5566)}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--bg));z-index:4;pointer-events:none}
+.intro{position:absolute;inset-inline-start:6vw;top:18%;z-index:5}
+h1{font-size:clamp(3.4rem,9vw,8rem);line-height:1}
+.role{color:var(--dim);margin:20px 0 30px;max-width:340px}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);margin:120px 0 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card,.panel{background:#0e0e0e;border:1px solid var(--line);border-radius:14px;padding:30px}
+.card{display:block;width:100%;height:100%;color:var(--text);text-align:start;font-family:inherit;cursor:pointer;transition:.35s}
+.card:hover{border-color:#ffffff55;transform:translateY(-6px)}
+.icon{display:block;color:var(--warm);font-size:1.5rem;margin-bottom:28px}
+.card h3{font-size:1.3rem;margin-bottom:8px}.card p{color:var(--dim)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tags span{border:1px solid var(--line);border-radius:6px;padding:1px 10px;font-size:.8rem;color:var(--dim)}
+.card .pill{margin-top:22px}
+.skill{margin-bottom:24px}.skill div:first-child{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}
+.bar{height:2px;background:var(--line)}.bar i{display:block;height:2px;width:var(--w);background:var(--warm)}
+input,textarea{width:100%;background:#070707;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:13px 16px;margin-bottom:14px;font:inherit}
+.social{display:flex;gap:12px;margin:80px 0 24px}
+footer{color:var(--dim);border-top:1px solid var(--line);padding-top:22px;font-size:.9rem}
+.stage{height:500px;perspective:1300px;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none}
+.ring{position:relative;width:230px;height:330px;transform-style:preserve-3d}
+.cover{position:absolute;inset:0;padding:0;border:1px solid var(--line);background:#0e0e0e;border-radius:10px;overflow:hidden;cursor:pointer;transform:rotateY(calc(var(--i)*90deg)) translateZ(var(--z,270px))}
+.cover img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+dialog{margin:auto;max-width:min(560px,92vw);background:#0e0e0e;color:var(--text);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+dialog::backdrop{background:#000d}dialog img{display:block;max-width:100%;max-height:70vh;margin:0 auto 10px}
+#chatBtn{position:fixed;bottom:18px;inset-inline-end:18px;z-index:10;background:#0e0e0e}
+#chat{position:fixed;bottom:80px;inset-inline-end:18px;width:min(330px,90vw);background:#0e0e0e;border:1px solid var(--line);border-radius:14px;padding:16px;z-index:11}
+#chat[hidden]{display:none}#msgs{height:230px;overflow:auto;font-size:.95rem}
+#msgs p{background:#ffffff0d;border-radius:8px;padding:8px 12px;margin-bottom:8px;white-space:pre-line}#msgs p.me{background:#d99a5533}
+@media(max-width:800px){.hero{height:auto;padding-top:20px}.intro{position:static;padding:0 24px}.scene{position:relative;inset-inline-start:0;width:100%;height:520px}.cover{--z:200px}.ring{width:170px;height:250px}.stage{height:400px;overflow:hidden}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-/* تنعيم السكرول */
-html {
-    scroll-behavior: smooth;
-}
+/* الافتتاحية: الناس بتلف عليك */
+.scene .watch{position:absolute;bottom:0;left:50%;height:var(--h);aspect-ratio:400/1270;translate:calc(-50% + var(--x) + var(--mx)*var(--d));filter:drop-shadow(0 0 0 transparent);scale:1;perspective:700px;animation:rim 1.2s var(--w) forwards}
+.scene .watch img{left:0;width:100%;height:100%;translate:none;filter:brightness(.16) grayscale(1)}
+.watch .body{clip-path:inset(16% 0 0 0);animation:body 1.4s var(--w) cubic-bezier(.6,0,.2,1) forwards}
+.watch .head{clip-path:inset(0 0 83.5% 0);transform-origin:50% 16%;animation:head 1s calc(var(--w) - .25s) cubic-bezier(.6,0,.2,1) forwards}
+@keyframes head{to{transform:translateX(calc(var(--t)/6)) rotate(var(--t)) rotateY(var(--r))}}
+@keyframes body{to{transform:rotateY(var(--r))}}
+@keyframes rim{to{filter:drop-shadow(var(--rim) 0 3px #d99a5599)}}
+.scene .me{animation:me 2s 2.2s both}
+@keyframes me{from{filter:brightness(.15)}to{filter:brightness(1) drop-shadow(0 0 26px #d99a5577)}}
+.hero:before{content:"";position:absolute;inset:0;background:inherit;mix-blend-mode:screen;pointer-events:none;animation:light 2s 2.2s both,breathe 6s 4.2s ease-in-out infinite alternate}
+@keyframes light{from{opacity:0}}
+@keyframes breathe{to{opacity:.45}}
+.intro>*,nav{animation:rise 1.2s 3s cubic-bezier(.2,.8,.2,1) both}
+.intro .role{animation-delay:3.25s}.intro .pill{animation-delay:3.45s}
+@keyframes rise{from{opacity:0;transform:translateY(40px);filter:blur(10px)}}
+/* ظهور مع السكرول */
+.rv{opacity:0;transform:translateY(60px) scale(.97);transition:opacity 1s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+h2:after{content:"";display:block;height:1px;width:0;background:linear-gradient(90deg,var(--warm),transparent);transition:width 1.4s .3s}
+h2:dir(rtl):after{background:linear-gradient(-90deg,var(--warm),transparent)}
+h2.in:after{width:220px}
+.bar i{transition:width 1.8s .4s cubic-bezier(.2,.8,.2,1)}.rv:not(.in) .bar i{width:0}
+.card{position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#d99a5526,transparent);transition:left .9s}
+.card:hover:after{left:130%}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 
-/* الماوس الأساسي: علامة استفهام نيون */
-* { 
-    margin: 0; 
-    padding: 0; 
-    box-sizing: border-box; 
-    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40' style='font-size:30px'><text y='30' x='0'>❓</text></svg>"), auto !important;
+/* المشهد يملا الشاشة من فوق */
+body:has(.hero) nav{position:absolute;top:0;left:0;right:0;z-index:8}
+main:has(.hero){padding-top:0;animation:none}
+.hero{height:100vh;height:100svh;min-height:600px;padding:0;perspective:none}
+.intro>*,nav{animation-delay:2.2s}.intro .role{animation-delay:2.4s}.intro .pill{animation-delay:2.6s}
+.scene{height:calc(100% - 50px);scale:calc(1 + var(--z,0)*.55);transform-origin:50% 14%;animation:push 5s cubic-bezier(.2,.6,.2,1) both}
+@keyframes push{from{transform:scale(1.28)}}
+.intro{opacity:calc(1 - var(--z,0)*1.6);translate:0 calc(var(--z,0)*-80px)}
+.beam{position:absolute;top:-10%;left:var(--spot,66%);width:36vw;min-width:240px;height:105%;translate:-50%;z-index:2;pointer-events:none;background:linear-gradient(#ffd9a055,transparent 85%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(14px);mix-blend-mode:screen;animation:light 2s 2s both,sway 7s ease-in-out infinite alternate}
+@keyframes sway{to{rotate:3deg}}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+#glow{position:fixed;top:0;left:0;width:420px;height:420px;margin:-210px;border-radius:50%;pointer-events:none;background:radial-gradient(#d99a5524,transparent 65%);z-index:6}
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--warm);transform-origin:left;scale:0 1;z-index:20}
+.marquee{overflow:hidden;direction:ltr;width:100vw;margin-inline-start:calc(50% - 50vw);border-block:1px solid var(--line);padding:18px 0;white-space:nowrap;font:500 clamp(2rem,6vw,4rem) 'Bodoni Moda',serif;color:transparent;-webkit-text-stroke:1px #d99a5599}
+.marquee div{display:inline-block;animation:run 22s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+.rv{transform:translateY(70px) scale(.85) rotateX(14deg);filter:blur(8px)}.rv.in{filter:none;transition:opacity 1s,transform 1.1s cubic-bezier(.2,.8,.2,1),filter .9s}
+.cover img{transition:scale .8s}.cover:hover img{scale:1.12}
+@media(max-width:800px){
+.hero{height:100svh;min-height:620px;padding:0}
+.scene{position:absolute;inset-inline-start:0;top:64px;bottom:190px;width:100%;height:auto}
+.scene img.me,.scene .watch{translate:calc(-50% + var(--x,0px)*.55)}
+.hero:after{height:48%;background:linear-gradient(transparent,var(--bg) 70%)}
+.intro{position:absolute;top:auto;bottom:24px;inset-inline:0;text-align:center;padding:0 18px}
+h1{font-size:3.4rem}h1 br{display:none}.role{margin:8px auto 14px;font-size:.95rem}
 }
+@media(prefers-reduced-motion:reduce){#glow,#dust,.beam{display:none}.scene{scale:1}}
 
-/* الماوس عند الوقوف (Hover): علامة تعجب */
-.interactive:hover, a:hover, button:hover, input:hover, textarea:hover, .social-btn:hover {
-    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40' style='font-size:30px'><text y='30' x='0'>❗</text></svg>"), pointer !important;
-}
+/* شرائط سينما + فلاشات + ستارة بين الصفحات */
+.lb{position:fixed;left:0;right:0;height:50vh;background:#000;z-index:40;pointer-events:none;animation:open 1.6s .2s cubic-bezier(.8,0,.2,1) forwards}
+@keyframes open{to{height:0;visibility:hidden}}
+.flash{position:absolute;width:180px;height:180px;margin:-90px;border-radius:50%;z-index:3;pointer-events:none;background:radial-gradient(#fff,#ffe8c488 12%,transparent 60%);mix-blend-mode:screen;animation:pop .6s ease-out forwards}
+@keyframes pop{from{scale:.2}20%{opacity:1;scale:1}to{opacity:0;scale:1.3}}
+#curtain{position:fixed;inset:0;z-index:50;background:#0b0906;display:grid;place-items:center;font:500 2.6rem 'Bodoni Moda',serif;color:var(--warm);translate:0 101%;transition:translate .65s cubic-bezier(.8,0,.2,1);pointer-events:none}
+#curtain.on{translate:0}
+.card h3{background:linear-gradient(100deg,var(--text) 40%,#ffd9a0 50%,var(--text) 60%);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 5s linear infinite}
+@keyframes sheen{from{background-position:100%}to{background-position:-150%}}
+@media(prefers-reduced-motion:reduce){.lb,.flash,#curtain{display:none}}
 
-/* الخلفية الاحترافية: شبكة سايبر ممتدة مع إشعاع نيون دافئ بالمنتصف */
-body { 
-    background-color: var(--deep-black); 
-    background-image: 
-        radial-gradient(circle at 50% 30%, rgba(0, 255, 102, 0.12) 0%, transparent 60%),
-        linear-gradient(rgba(0, 255, 102, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 255, 102, 0.04) 1px, transparent 1px);
-    background-size: 100% 100%, 35px 35px, 35px 35px;
-    background-attachment: fixed;
-    color: var(--pure-white); 
-    font-family: 'Cairo', 'Poppins', sans-serif; 
-    overflow-x: hidden; 
-    -webkit-font-smoothing: antialiased;
+/* أداء وشكل أحسن على الموبايل */
+@media(max-width:800px){
+.rv{filter:none;transform:translateY(40px) scale(.95)}
+.beam{filter:none;mix-blend-mode:normal;opacity:.7}
+.hero:before{mix-blend-mode:normal}
+#glow{display:none}
+.card{padding:24px}.icon{margin-bottom:14px}
+h2{margin:70px 0 24px}
+#chatBtn{padding:6px 14px;bottom:12px;inset-inline-end:12px}
+.scene{bottom:215px}
+input,textarea{font-size:16px}
 }
+.card:active{transform:scale(.97);border-color:var(--warm)}
 
-/* الإنترو فيديو */
-#intro-screen { 
-    position: fixed; 
-    top: 0; 
-    left: 0; 
-    width: 100%; 
-    height: 100%; 
-    background: #000; 
-    z-index: 9999; 
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
-    transition: opacity 1s ease, visibility 1s ease; 
-}
-#intro-video { 
-    width: 100%; 
-    height: 100%; 
-    object-fit: cover; 
-}
+button.card{font-size:inherit}
+@media(max-width:800px){.beam{left:50%!important}.hero{--spot:50%!important}}
 
-/* أنميشن الظهور */
-.reveal { 
-    opacity: 0; 
-    transform: translateY(30px); 
-    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); 
-}
-.reveal.active { 
-    opacity: 1; 
-    transform: translateY(0); 
-}
+/* وضع القوة الخارقة */
+#power{position:absolute;top:76px;left:50%;translate:-50%;z-index:9;background:#000a;border-color:var(--warm);white-space:nowrap;animation:beat 2s infinite}
+@keyframes beat{50%{box-shadow:0 0 28px var(--warm)}}
+.scene img.me{transition:translate .3s,transform 1.2s cubic-bezier(.3,1.6,.4,1)}
+.hero.god .me{transform:translateY(-9%) scale(1.04);animation:aura .5s infinite alternate}
+@keyframes aura{from{filter:drop-shadow(0 0 12px #ffd27a)}to{filter:drop-shadow(0 0 45px #ffb347)}}
+.scene .watch{transition:translate .3s,margin 1.6s cubic-bezier(.3,1.4,.4,1)}
+.hero.god .watch{margin-bottom:6%}.hero.god .watch:nth-child(odd){margin-bottom:11%}
+.hero.god .scene{animation:quake .12s 6 linear}
+@keyframes quake{25%{transform:translate(7px,-4px)}75%{transform:translate(-7px,4px)}}
+#bolts{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.ringfx{position:absolute;left:50%;bottom:22%;width:80px;height:26px;translate:-50%;border:3px solid #ffd27a;border-radius:50%;z-index:3;pointer-events:none;animation:wave 1.2s ease-out forwards}
+@keyframes wave{to{scale:12;opacity:0}}
+@media(max-width:800px){.ringfx{bottom:36%}}
+@media(prefers-reduced-motion:reduce){#power{display:none}}
 
-.container { 
-    max-width: 1100px; 
-    margin: 0 auto; 
-    padding: 60px 20px; 
-    text-align: center; 
-}
-
-/* إطار البروفايل المتوهج */
-.profile-frame { 
-    width: 180px; 
-    height: 180px; 
-    border: 3px solid var(--neon-green); 
-    border-radius: 50%; 
-    overflow: hidden; 
-    margin: 0 auto 30px; 
-    transition: transform 0.5s ease, box-shadow 0.5s ease;
-    box-shadow: 0 0 25px var(--neon-green-glow);
-}
-.profile-frame:hover { 
-    box-shadow: 0 0 50px var(--neon-green); 
-    transform: scale(1.08) rotate(5deg); 
-}
-.profile-img { 
-    width: 100%; 
-    height: 100%; 
-    object-fit: cover; 
-}
-
-/* الكروت وتأثير الزجاج الفخم (Glassmorphism) */
-.info-grid { 
-    display: grid; 
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-    gap: 30px; 
-    margin: 60px 0; 
-}
-.premium-card { 
-    background: var(--card-bg); 
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    padding: 40px; 
-    border-radius: 30px; 
-    border: 1px solid var(--glass-border); 
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
-}
-.premium-card:hover { 
-    border-color: var(--neon-green); 
-    transform: translateY(-10px); 
-    background: rgba(0, 255, 102, 0.05); 
-    box-shadow: 0 15px 35px rgba(0, 255, 102, 0.25);
-}
-.card-icon { 
-    font-size: 2.5rem; 
-    color: var(--neon-green); 
-    margin-bottom: 15px; 
-    display: inline-block;
-    filter: drop-shadow(0 0 10px var(--neon-green));
-}
-
-/* بوكس التواصل */
-.contact-box-premium { 
-    background: rgba(10, 16, 26, 0.8); 
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    padding: 40px; 
-    border-radius: 35px; 
-    border: 1px solid var(--glass-border); 
-    margin-top: 40px; 
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
-.field-wrapper { 
-    position: relative; 
-    margin-bottom: 25px; 
-}
-.field-wrapper input, .field-wrapper textarea { 
-    width: 100%; 
-    background: transparent; 
-    border: none; 
-    border-bottom: 2px solid rgba(255, 255, 255, 0.15); 
-    color: white; 
-    padding: 12px 5px; 
-    outline: none; 
-    font-size: 1rem;
-    transition: border-color 0.4s;
-}
-.field-wrapper textarea {
-    resize: none; 
-    height: 100px;
-}
-.field-wrapper .line { 
-    position: absolute; 
-    bottom: 0; 
-    left: 50%; 
-    transform: translateX(-50%);
-    width: 0; 
-    height: 2px; 
-    background: var(--neon-green); 
-    box-shadow: 0 0 10px var(--neon-green);
-    transition: width 0.4s ease; 
-}
-.field-wrapper input:focus ~ .line, 
-.field-wrapper textarea:focus ~ .line { 
-    width: 100%; 
-}
-.field-wrapper input:focus, 
-.field-wrapper textarea:focus {
-    border-bottom-color: rgba(255, 255, 255, 0.3);
-}
-
-/* الزرار المضيء الألتيميت باللون النيون الفاقع */
-.glow-btn-ultimate { 
-    width: 100%; 
-    padding: 18px; 
-    background: var(--neon-green); 
-    color: #000000; 
-    border: none; 
-    border-radius: 50px; 
-    font-weight: 900; 
-    font-size: 1.1rem;
-    letter-spacing: 1px;
-    transition: all 0.3s ease; 
-    margin-top: 10px; 
-    box-shadow: 0 0 20px var(--neon-green-glow);
-}
-.glow-btn-ultimate:hover { 
-    background: #2effb3;
-    box-shadow: 0 0 40px var(--neon-green), 0 0 60px var(--neon-green-glow); 
-    transform: scale(1.02); 
-}
-
-/* السوشيال ميديا */
-.social-dock { 
-    position: fixed; 
-    bottom: 30px; 
-    right: 30px; 
-    display: flex; 
-    flex-direction: column; 
-    gap: 15px; 
-    z-index: 1000; 
-}
-.social-btn { 
-    width: 55px; 
-    height: 55px; 
-    border-radius: 50%; 
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
-    color: white; 
-    font-size: 24px; 
-    text-decoration: none; 
-    position: relative; 
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
-    background: var(--card-bg); 
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--glass-border); 
-}
-.social-btn:hover { 
-    background: var(--neon-green); 
-    color: #000;
-    transform: scale(1.15); 
-    box-shadow: 0 0 25px var(--neon-green);
-}
-
-.tooltip { 
-    position: absolute; 
-    right: 70px; 
-    background: var(--pure-white); 
-    color: black; 
-    padding: 6px 12px; 
-    border-radius: 8px; 
-    font-size: 12px; 
-    font-weight: bold; 
-    opacity: 0; 
-    visibility: hidden; 
-    transition: all 0.3s ease; 
-    white-space: nowrap; 
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-}
-.social-btn:hover .tooltip { 
-    opacity: 1; 
-    visibility: visible; 
-    transform: translateX(-5px); 
-}
-
-/* زر اللغة */
-.lang-toggle { 
-    position: fixed; 
-    top: 30px; 
-    left: 30px; 
-    border: 2px solid var(--neon-green); 
-    color: var(--neon-green); 
-    background: rgba(0, 255, 102, 0.05); 
-    padding: 10px 20px; 
-    border-radius: 20px; 
-    font-weight: bold;
-    z-index: 1001; 
-    transition: all 0.3s ease;
-    box-shadow: 0 0 15px rgba(0, 255, 102, 0.2);
-}
-.lang-toggle:hover { 
-    background: var(--neon-green); 
-    color: #000; 
-    box-shadow: 0 0 25px var(--neon-green);
-}
-
-.developer-tag { 
-    margin-top: 60px; 
-    color: rgba(255,255,255,0.4); 
-    font-size: 0.9rem;
-}
-.developer-tag span { 
-    color: var(--neon-green); 
-    font-weight: bold; 
-    text-shadow: 0 0 8px var(--neon-green-glow);
-}
-
-/* تجاوب مع الموبايل */
-@media (max-width: 768px) {
-    .container { padding: 40px 15px; }
-    .profile-frame { width: 140px; height: 140px; }
-    .social-dock { bottom: 20px; right: 20px; gap: 10px; }
-    .social-btn { width: 45px; height: 45px; font-size: 18px; }
-    .lang-toggle { top: 20px; left: 20px; padding: 8px 15px; font-size: 0.9rem; }
-}
+#power{top:auto;bottom:30px}
+@media(max-width:800px){#power{bottom:196px}.scene{top:76px;bottom:250px}}
